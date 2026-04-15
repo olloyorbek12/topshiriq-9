@@ -1,0 +1,91 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: linear-gradient(135deg, #eef4ff, #f6fbf8);
+  color: #0f2b46;
+}
+
+.container {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.hero {
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: #486581;
+}
+
+.hint {
+  color: #334e68;
+}
+
+.chip {
+  display: inline-block;
+  background: #d9e7ff;
+  color: #0f3575;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 22px;
+  border: 1px solid #d7e2f0;
+  box-shadow: 0 8px 24px rgba(15, 43, 70, 0.08);
+  margin: 16px 0;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+input {
+  min-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid #bcccdc;
+  border-radius: 8px;
+  background: #f8fbff;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+.result {
+  min-height: 24px;
+  margin-bottom: 0;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.history-box {
+  background: #102a43;
+  color: #e4edf5;
+  padding: 14px;
+  border-radius: 10px;
+  min-height: 120px;
+  overflow-x: auto;
+}
