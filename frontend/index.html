@@ -1,33 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="uz">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Real Estate Blockchain DApp</title>
+    <title>Ko'chmas Mulk Blockchain Panel</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
     <main class="container">
-      <h1>Ko'chmas Mulk Blockchain Tizimi</h1>
-      <p class="hint">Backend URL: <span id="apiUrlLabel"></span></p>
+      <header class="hero">
+        <h1>Ko'chmas Mulk Blockchain Tizimi</h1>
+        <p class="subtitle">Ro'yxatga olish, tekshirish va tarixni ko'rish paneli</p>
+        <p class="hint">Backend: <span id="apiUrlLabel" class="chip"></span></p>
+      </header>
 
       <section class="card">
         <h2>Mulk egasini tekshirish</h2>
         <form id="verifyForm">
-          <input id="verifyPropertyId" type="number" placeholder="Property ID" required />
-          <input id="verifyOwnerAddress" type="text" placeholder="Owner wallet address" required />
+          <input id="verifyPropertyId" type="number" placeholder="Mulk ID" required />
+          <input id="verifyOwnerAddress" type="text" placeholder="Ega wallet manzili" required />
           <button type="submit">Tekshirish</button>
         </form>
-        <p id="verifyResult"></p>
+        <p id="verifyResult" class="result"></p>
       </section>
 
       <section class="card">
         <h2>Mulk tarixini ko'rish</h2>
         <form id="historyForm">
-          <input id="historyPropertyId" type="number" placeholder="Property ID" required />
+          <input id="historyPropertyId" type="number" placeholder="Mulk ID" required />
           <button type="submit">Tarixni olish</button>
         </form>
-        <pre id="historyResult"></pre>
+        <pre id="historyResult" class="history-box"></pre>
       </section>
     </main>
     <script src="./app.js"></script>

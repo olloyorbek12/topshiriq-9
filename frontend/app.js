@@ -1,5 +1,9 @@
 const API_URL = "http://localhost:5000";
-document.getElementById("apiUrlLabel").innerText = API_URL;
+const apiLabel = document.getElementById("apiUrlLabel");
+const verifyResult = document.getElementById("verifyResult");
+const historyResult = document.getElementById("historyResult");
+
+apiLabel.innerText = API_URL;
 
 async function parseResponse(response) {
   const data = await response.json();
@@ -9,19 +13,33 @@ async function parseResponse(response) {
   return data;
 }
 
+function showError(element, message) {
+  element.innerText = `Xatolik: ${message}`;
+  element.style.color = "#b00020";
+}
+
+function showSuccess(element, message) {
+  element.innerText = message;
+  element.style.color = "#166534";
+}
+
 document.getElementById("verifyForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const propertyId = document.getElementById("verifyPropertyId").value.trim();
   const ownerAddress = document.getElementById("verifyOwnerAddress").value.trim();
 
+  verifyResult.innerText = "Tekshirilmoqda...";
+  verifyResult.style.color = "#334e68";
+
   try {
     const response = await fetch(`${API_URL}/property/${propertyId}/verify/${ownerAddress}`);
     const data = await parseResponse(response);
-    document.getElementById("verifyResult").innerText = data.isOwner
-      ? "Bu manzil mulk egasi."
-      : "Bu manzil mulk egasi emas.";
+    showSuccess(
+      verifyResult,
+      data.isOwner ? "Natija: bu manzil mulk egasi." : "Natija: bu manzil mulk egasi emas."
+    );
   } catch (error) {
-    document.getElementById("verifyResult").innerText = `Xatolik: ${error.message}`;
+    showError(verifyResult, error.message);
   }
 });
 
@@ -29,11 +47,15 @@ document.getElementById("historyForm").addEventListener("submit", async (event) 
   event.preventDefault();
   const propertyId = document.getElementById("historyPropertyId").value.trim();
 
+  historyResult.style.color = "#e4edf5";
+  historyResult.innerText = "Tarix yuklanmoqda...";
+
   try {
     const response = await fetch(`${API_URL}/property/${propertyId}/history`);
     const data = await parseResponse(response);
-    document.getElementById("historyResult").innerText = JSON.stringify(data.history, null, 2);
+    historyResult.innerText = JSON.stringify(data.history, null, 2);
   } catch (error) {
-    document.getElementById("historyResult").innerText = `Xatolik: ${error.message}`;
+    historyResult.style.color = "#fecaca";
+    historyResult.innerText = `Xatolik: ${error.message}`;
   }
 });
